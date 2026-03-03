@@ -73,10 +73,10 @@ $students = $pdo->query("SELECT * FROM students")->fetchAll();
                     <?php foreach($students as $student):?>
                     <tr>
                         <td scope="row"><?=$student['id']?></td>
-                        <td><?=$student['name']?></td>
-                        <td><?=$student['email']?></td>
-                        <td><?=$student['phone']?></td>
-                        <td><?=$student['course']?></td>
+                        <td><?=htmlspecialchars($student['name'])?></td>
+                        <td><?=htmlspecialchars($student['email'])?></td>
+                        <td><?=htmlspecialchars($student['phone'])?></td>
+                        <td><?=htmlspecialchars($student['course'])?></td>
                         <td><a href="?delete=<?=$student['id']?>" onclick="return confirm('Are you sure do you want to delete this student')" class="btn btn-danger">Delete</a></td>
                     </tr>
                     <?php endforeach;?>
